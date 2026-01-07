@@ -1,0 +1,5 @@
+{
+  "name": "Intervue Resilient Polling",
+  "description": "A resilient, real-time polling application with Teacher and Student personas, featuring state recovery and synchronized timers.",
+  "requestFramePermissions": []
+}
