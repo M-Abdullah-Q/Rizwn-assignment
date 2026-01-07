@@ -57,7 +57,7 @@ app.get('/api/poll/current', async (req, res) => {
 });
 
 // 2. Poll History (Teacher)
-app.get('/api/poll/history', async (req, res) => {
+app.get('/api/poll/history', async (req: any, res: any) => {
     try {
         const history = await PollService.getPollHistory();
         res.json(history);
@@ -67,7 +67,7 @@ app.get('/api/poll/history', async (req, res) => {
 });
 
 // 3. Kick Student (Teacher)
-app.post('/api/poll/kick', async (req, res) => {
+app.post('/api/poll/kick', async (req: any, res: any) => {
     try {
         const { studentId } = req.body;
         if (!studentId) {

@@ -25,7 +25,7 @@ export const setupSocketHandlers = (io: Server) => {
         });
 
         // --- Teacher Events ---
-        socket.on('CREATE_POLL', async (data) => {
+        socket.on('CREATE_POLL', async (data : any) => {
             try {
                 const poll = await PollService.createPoll(data);
                 io.to('poll-room').emit('POLL_CREATED', poll);
@@ -34,7 +34,7 @@ export const setupSocketHandlers = (io: Server) => {
             }
         });
 
-        socket.on('END_POLL', async ({ pollId }) => {
+        socket.on('END_POLL', async ({ pollId} : {pollId: any}) => {
             try {
                 await PollService.endPoll(pollId);
                 const results = await PollService.getPollResults(pollId); // or just current state
@@ -45,7 +45,7 @@ export const setupSocketHandlers = (io: Server) => {
         });
 
         // --- Voting Events ---
-        socket.on('SUBMIT_VOTE', async ({ pollId, studentId, optionId }) => {
+        socket.on('SUBMIT_VOTE', async ({ pollId, studentId, optionId }: { pollId: any, studentId: any, optionId:any} ) => {
             try {
                 const updatedPoll = await PollService.submitVote(pollId, studentId, optionId);
 
